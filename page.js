@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const text = path => fetch(path).then(r => r.ok ? r.text() : Promise.reject(path));
 const comma = n => n.toLocaleString("en-US");
-const REPLY_TO = ""; // our post, so that everybody's models end up in one place
+const REPLY_TO = "2136495074397528447"; // our post, so that everybody's models end up in one place
 
 let post, copy2022, alphabet, seen, companies, startups; // files
 let C, busy = null, trace = [];
@@ -11,7 +11,7 @@ let C, busy = null, trace = [];
 
 let worker, waiting = new Map(), next = 0;
 const start = () => {
-  worker = new Worker("worker.js?6");
+  worker = new Worker("worker.js?7");
   worker.onmessage = ({ data }) => waiting.get(data.id)?.(data);
 };
 const ask = (kind, data, onAnswer) => {

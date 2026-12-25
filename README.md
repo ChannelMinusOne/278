@@ -6,7 +6,7 @@
 w=i=>"ӊඎॠΠૠಎʠΠԇආୡȩӕǠùಏŨୡÝȀȘএαũϽབରӛĂՒƒљƢହռΤČͷৱфęѤĆŨͷфƛӑĦȩହଶքவÐಇЏಊØҖҏఊҸඏҊಞಎຊÉҎƏಊЊҎØಎಎҊÊಎ".charCodeAt(i);for(o="",h=p=0;!o[299];o+=(p+9).toString(36))for(m=0,k=27,h=p&&h<<20^w(p+53);k--;(v=Math.random()**s)>m&&(m=v,p=k))for(s=1,x=h^w(k)^w(k+27)<<20;x;x&=x-1)s*=2;o.match(/\D{4,}/g)
 ```
 
-[Run it, check it or train your own in the browser.](https://channelminusone.github.io/278/) You can also paste it into the console of a blank tab. Read it first. It makes no network calls.
+[Run it, check it or train your own in the browser.](https://channelminusone.github.io/278/) The post itself is [here](https://x.com/ChannelMinusOne/status/2136495074397528447). You can also paste it into the console of a blank tab. Read it first. It makes no network calls.
 
 ## The test
 
