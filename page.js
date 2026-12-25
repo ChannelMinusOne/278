@@ -32,8 +32,7 @@ const draw = () => {
     show.append(t.slice(0, from), em, t.slice(from + m[1].length) + "\n");
   } else show.textContent = t + "\n";
   $("length").textContent = [...t].length;
-  const model = parse(t), l = model && loss(model.letters, model.base, C);
-  $("loss").textContent = Number.isFinite(l) ? l.toFixed(3) : "?";
+  $("loss").textContent = m ? loss(m[1], SOFT, C).toFixed(3) : "?";
 };
 const put = t => { code.value = t; draw(); };
 const swap = letters => post.replace(/"[^"]*"/, () => `"${letters}"`);
@@ -79,17 +78,15 @@ const lock = on => {
 
 const train = words => {
   if (busy) return worker.postMessage({ kind: "stop" });
-  const base = parse(code.value)?.base ?? 2;
-  if (!(base > 1)) return say("Training needs a number above 1 after s*=.");
   trace = [];
   lock(true);
   let shown = 0;
-  busy = ask("train", { words, base, letters: alphabet, seconds: 40 }, data => {
+  busy = ask("train", { words, base: SOFT, letters: alphabet, seconds: 40 }, data => {
     if (data.kind === "error") { say(data.message); data.done = true; }
     if (data.letters) {
-      trace.push(data.best);
+      trace.push(data.loss);
       chart();
-      put(swap(data.letters).replace("s*=2", `s*=${base}`));
+      put(swap(data.letters));
       if (data.done || Date.now() - shown > 350) { shown = Date.now(); peek(); }
     }
     if (data.done) { waiting.delete(busy); busy = null; lock(false); }

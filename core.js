@@ -8,11 +8,8 @@ const pop = n => {
   return Math.imul(n + (n >>> 4) & 0x0f0f0f0f, 0x01010101) >>> 24;
 };
 
-// What the program text says: its weights and the number each wrong bit divides the chance by.
-const parse = code => {
-  const w = /"([^"]*)"/.exec(code), base = /s\*=(\d+(?:\.\d+)?)/.exec(code);
-  return w && base && { letters: w[1], base: +base[1] };
-};
+// Every wrong bit divides the chance by 1.5 in training and by 2 in the post. The sharper setting gives cleaner names.
+const SOFT = 1.5;
 
 // C[(before last, last, next)]. Every name starts with an empty memory.
 const counts = words => {
@@ -29,7 +26,7 @@ const counts = words => {
   return c;
 };
 
-// Cross-entropy of the program on the counted names, in bits per letter. Same integer arithmetic as the post.
+// Cross-entropy on the counted names, in bits per letter. Same integer arithmetic as the post.
 const loss = (letters, base, C) => {
   const w = i => letters.charCodeAt(i) | 0, q = new Float64Array(A);
   let bits = 0, n = 0;

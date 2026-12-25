@@ -36,6 +36,7 @@ progress { width: 100%; height: 6px; appearance: none; border: 0; background: va
 progress::-webkit-progress-bar { background: var(--line); }
 progress::-webkit-progress-value { background: var(--yellow); }
 progress::-moz-progress-bar { background: var(--yellow); }
+code { font: .94em ui-monospace, Consolas, Menlo, monospace; }
 dt { font: 16px/1.5 ui-monospace, Consolas, Menlo, monospace; margin-top: 18px; overflow-wrap: anywhere; }
 dt em { color: var(--yellow); font-style: normal; }
 dd { margin: 4px 0 0; color: var(--grey); }
