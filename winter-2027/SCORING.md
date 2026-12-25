@@ -14,3 +14,7 @@ The measure: how many different names on that list appear among the first 100,00
 What to expect: a batch adds about 100 names like that. On the companies funded from 2024 on, the earlier copy matched 65 out of 1,412 on average, so a fair guess is four or five here, and about one for random letters. Numbers this small move a lot by luck, which is why the exact average gets reported too.
 
 If the address above is gone by then, we use the names on Y Combinator's own company directory.
+
+## Snapshot
+
+Taken 2026-12-25 16:01 UTC: 37 companies. SHA-256 of the file we downloaded: `46937f7bc02fdfd087bec4a6b929856268ba7f2ec4f4f99a7278ba2375328270`.
