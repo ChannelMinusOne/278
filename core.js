@@ -46,4 +46,4 @@ const loss = (letters, base, C) => {
 
 const toWords = text => [...new Set(
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[\n,;\t]+/)
-    .map(s => s.trim()).filter(s => /^[a-z]{3,14}$/.test(s)))];
+    .map(s => s.trim()).filter(s => /^[a-z]{3,40}$/.test(s)))];

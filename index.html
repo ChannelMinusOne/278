@@ -56,7 +56,7 @@
 <h2>How 278 characters do it</h2>
 <dl>
 <dt translate="no">w=i=&gt;"<em>ӊඎॠΠ…</em>".charCodeAt(i)</dt>
-<dd>The weights. Every letter has a Unicode number, and these were picked from below 4,096, so each one carries 12 bits. 80 letters, 960 bits.</dd>
+<dd>The weights. Every letter has a Unicode number, and these were picked from below 4,096, so each one is read as 12 bits. 80 letters, 120 bytes.</dd>
 <dt translate="no">h=p&amp;&amp;h&lt;&lt;20^w(p+53)</dt>
 <dd>The memory, one 32-bit integer. The newest letter goes in at the bottom, the one before it moves to the top, anything older falls off the end. A finished name wipes it.</dd>
 <dt translate="no">for(s=1,x=h^w(k)^w(k+27)&lt;&lt;20;x;x&amp;=x-1)s*=2</dt>
@@ -82,7 +82,7 @@
 <p><a href="https://github.com/ChannelMinusOne/278">Code, training script, both programs, the 100,000 names and the matches.</a> Company names come from <a href="https://github.com/yc-oss/api">yc-oss</a>, the word list from <a href="https://github.com/first20hours/google-10000-english">google-10000-english</a>.</p>
 <p>Older and smaller: the <a href="https://www.rossboczar.com/tweetifiers.html">Tweetifiers</a> (song classifiers in 140 characters, 2016), <a href="https://github.com/AyazAI/net280">net280</a> (handwritten digits in 280) and a <a href="https://q.shayon.work/home/">QR code that is a language model</a>.</p>
 </main>
-<script src="core.js?4"></script>
-<script src="page.js?4"></script>
+<script src="core.js?5"></script>
+<script src="page.js?5"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 "use strict";
-importScripts("core.js?4");
+importScripts("core.js?5");
 
 // The post is sloppy-mode code that leaves its variables lying around, so it gets run the way a console would run it.
 const run = code => (0, eval)(code);
@@ -19,7 +19,7 @@ const shuffled = (from, to) => {
 };
 
 class Search {
-  constructor(C, base, X) {
+  constructor(C, base, X, from) {
     this.C = C; this.X = X; this.base = base; this.lb = Math.log(base);
     this.pw = Float64Array.from({ length: 13 }, (_, d) => base ** -d);
     this.N = new Float64Array(A * A); this.C1 = new Float64Array(A * A); this.C2 = new Float64Array(A * A);
@@ -30,6 +30,10 @@ class Search {
     this.ctx = [];
     for (let i = 0; i < A * A; i++) if (this.N[i]) this.ctx.push(i);
     this.E = this.random(); this.V1 = this.random(); this.V2 = this.random();
+    if (from) {
+      const w = Array.from(from, c => c.charCodeAt(0));
+      this.V1.set(w.slice(0, A)); this.V2.set(w.slice(A, 2 * A)); this.E.set(w.slice(2 * A), 1);
+    }
     this.E[0] = 0;
   }
   pick() { return this.X[Math.random() * this.X.length | 0]; }
@@ -111,8 +115,8 @@ class Search {
 const breathe = () => new Promise(r => setTimeout(r));
 let stop = false;
 
-async function train({ id, words, base, letters, seconds }) {
-  const s = new Search(counts(words), base, Int32Array.from(letters, c => c.charCodeAt(0)));
+async function train({ id, words, base, letters, from, seconds }) {
+  const s = new Search(counts(words), base, Int32Array.from(letters, c => c.charCodeAt(0)), from);
   const until = Date.now() + seconds * 1000;
   let best = s.loss(), kept = s.keep(), round = 0;
   stop = false;

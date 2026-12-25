@@ -10,7 +10,7 @@ let C, busy = null, trace = [];
 
 let worker, waiting = new Map(), next = 0;
 const start = () => {
-  worker = new Worker("worker.js?4");
+  worker = new Worker("worker.js?5");
   worker.onmessage = ({ data }) => waiting.get(data.id)?.(data);
 };
 const ask = (kind, data, onAnswer) => {
@@ -78,12 +78,15 @@ const lock = on => {
   $("train").textContent = on ? "Stop" : "Train";
 };
 
-const train = words => {
+// Starts from the weights in the box, or from random ones when they are not 80 usable letters.
+const train = (words, fresh) => {
   if (busy) return worker.postMessage({ kind: "stop" });
   trace = [];
   lock(true);
   let shown = 0;
-  busy = ask("train", { words, base: SOFT, letters: alphabet, seconds: 40 }, data => {
+  const now = /"([^"]*)"/.exec(code.value)?.[1] ?? "";
+  const from = !fresh && now.length === 80 && [...now].every(c => alphabet.includes(c)) ? now : null;
+  busy = ask("train", { words, base: SOFT, letters: alphabet, from, seconds: 40 }, data => {
     if (data.kind === "error") { say(data.message); data.done = true; }
     if (data.letters) {
       trace.push(data.loss);
@@ -115,12 +118,12 @@ const learn = (words, what) => {
 $("use").onclick = () => {
   const words = toWords($("words").value);
   $("note").textContent = "";
-  if (words.length < 20) return $("note").textContent = `Found ${words.length} usable words. It needs at least 20, made of 3 to 14 letters from a to z.`;
+  if (words.length < 20) return $("note").textContent = `Found ${words.length} usable words. It needs at least 20, each a single word of three or more letters.`;
   learn(words, `your ${comma(words.length)} words`);
   current = words;
   $("note").textContent = `${comma(words.length)} words.` + (words.length < 200 ? " With so few it will mostly mumble." : "");
   scrollTo({ top: 0, behavior: "smooth" });
-  train(words);
+  train(words, true);
 };
 
 // ---- the back-test ----
