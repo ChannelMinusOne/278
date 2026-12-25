@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A language model in one post</title>
+<meta name="description" content="278 characters, weights included. It makes up startup names. Run it, check it, or train your own.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'">
+<meta property="og:title" content="A language model in one post">
+<meta property="og:description" content="278 characters, weights included. Run it, check it, or train your own.">
+<meta property="og:image" content="https://channelminusone.github.io/278/card.png">
+<meta property="og:url" content="https://channelminusone.github.io/278/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><i class="bars" aria-hidden="true"></i><a href="https://x.com/ChannelMinusOne">CH −1</a></header>
+
+<h1>A language model in one post</h1>
+<p>This box holds our post, character for character. The yellow letters are the weights and the rest runs them. It makes up startup names.</p>
+
+<div class="box">
+<pre id="show" aria-hidden="true" translate="no"></pre>
+<textarea id="code" translate="no" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="The program. You can edit it."></textarea>
+</div>
+<p class="line"><span><b id="length">278</b> characters</span><span>loss <b id="loss">…</b> bits per letter</span><svg id="chart" viewBox="0 0 200 32" preserveAspectRatio="none" hidden><polyline fill="none" vector-effect="non-scaling-stroke"/></svg></p>
+<p class="buttons">
+<button id="run" class="main">Run it</button>
+<button id="scramble">Scramble the weights</button>
+<button id="train">Train</button>
+<button id="copy">Copy</button>
+<button id="back">Back to the post</button>
+</p>
+<p id="names" class="names" translate="no" aria-live="polite"></p>
+
+<p class="small">Loss is how badly the program predicts the next letter of <span id="what">4,557 real startup names</span>. Lower is better, and going by letter frequency alone scores <span id="floor">…</span>. Change a yellow letter and watch it move.</p>
+<p class="small">Or scramble all 80, run the wreck, then press Train and watch it learn to spell. In every position the page tries 1,592 letters, keeps the best one and goes around again. That is the whole training method.</p>
+
+<h2>Train it on your own words</h2>
+<p>Dinosaurs, villages, medicines, the surnames in your phone. One word per line, a few hundred is plenty. The result still fits in a post, and nothing you paste leaves this page.</p>
+<textarea id="words" rows="5" translate="no" spellcheck="false" aria-label="Your words, one per line" placeholder="triceratops&#10;stegosaurus&#10;velociraptor&#10;…"></textarea>
+<p class="buttons"><button id="use">Train on these</button> <span id="note" class="small"></span></p>
+
+<h2>Check the 69</h2>
+<p>The copy in our picture saw only companies YC funded from 2005 to 2022. It made up 100,000 names, and 69 of them were startups YC funded in 2024 or later. This button repeats the whole run in your browser with fresh random numbers.</p>
+<p class="buttons"><button id="test">Make up 100,000 names</button></p>
+<div id="result" hidden>
+<progress id="bar" max="100000" value="0"></progress>
+<p class="line"><span><b id="made">0</b> names</span><span><b id="hits">0</b> real startups</span><span id="random" hidden>random letters: <b></b></span></p>
+<p id="found" class="names" translate="no"></p>
+</div>
+<p class="small">Our run gave 69. Three repeats gave 62, 69 and 56. Worked out exactly from the weights, the average is 65.3, and 11.7 for random letters with the right lengths and frequencies.</p>
+
+<h2>How 278 characters do it</h2>
+<dl>
+<dt translate="no">w=i=&gt;"<em>ӊඎॠΠ…</em>".charCodeAt(i)</dt>
+<dd>The weights. Every letter has a Unicode number, and these were picked from below 4,096, so each one carries 12 bits. 80 letters, 960 bits.</dd>
+<dt translate="no">h=p&amp;&amp;h&lt;&lt;20^w(p+53)</dt>
+<dd>The memory, one 32-bit integer. The newest letter goes in at the bottom, the one before it moves to the top, anything older falls off the end. A finished name wipes it.</dd>
+<dt translate="no">for(s=1,x=h^w(k)^w(k+27)&lt;&lt;20;x;x&amp;=x-1)s*=2</dt>
+<dd>The network. Compare the memory with what candidate k would like to see and count the bits that disagree. Every wrong bit halves its chance.</dd>
+<dt translate="no">(v=Math.random()**s)&gt;m&amp;&amp;(m=v,p=k)</dt>
+<dd>The dice. Every candidate draws a random number and raises it to the power of its handicap. The largest wins, and wins exactly as often as it should.</dd>
+<dt translate="no">o+=(p+9).toString(36)</dt>
+<dd>The alphabet. In base 36, 10 to 35 are a to z. A 9 marks the end of a name, so the last line can pick out runs of four or more letters.</dd>
+</dl>
+
+<h2>What it can't do</h2>
+<ul>
+<li>Beat a dictionary. The 10,000 most common English words match 136 of those startups with a tenth of the guesses. They also take up 274 posts.</li>
+<li>Remember. It sees two letters back and nothing else.</li>
+<li>Name everybody. YC funded 2,104 companies from 2024 to the day we checked. The test covers the 1,412 whose name is a single word of four or more letters from a to z.</li>
+</ul>
+<p>Our first run scored 42 where the math said 65. Random numbers raised to huge powers were rounding down to zero, and the program kept repeating its last letter. We fixed the code, left the weights alone and ran it once more. The matches of both runs are in the repository.</p>
+
+<h2>The next test</h2>
+<p>The version in the post was trained on every batch up to Fall 2026. Most of Winter 2027 isn't public yet. The names that were public on December 25, 2026 are <a href="https://github.com/ChannelMinusOne/278/tree/main/winter-2027">frozen here, with the scoring rule</a>. On April 30, 2027 we score the program on the ones added since, and post the result whatever it is.</p>
+
+<h2>Everything else</h2>
+<p><a href="https://github.com/ChannelMinusOne/278">Code, training script, both programs, the 100,000 names and the matches.</a> Company names come from <a href="https://github.com/yc-oss/api">yc-oss</a>, the word list from <a href="https://github.com/first20hours/google-10000-english">google-10000-english</a>.</p>
+<p>Older and smaller: the <a href="https://www.rossboczar.com/tweetifiers.html">Tweetifiers</a> (song classifiers in 140 characters, 2016), <a href="https://github.com/AyazAI/net280">net280</a> (handwritten digits in 280) and a <a href="https://q.shayon.work/home/">QR code that is a language model</a>.</p>
+</main>
+<script src="core.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
