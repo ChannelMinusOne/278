@@ -1,5 +1,5 @@
 "use strict";
-importScripts("core.js");
+importScripts("core.js?4");
 
 // The post is sloppy-mode code that leaves its variables lying around, so it gets run the way a console would run it.
 const run = code => (0, eval)(code);
@@ -170,7 +170,10 @@ async function backtest({ id, code, companies, seen, size }) {
 
 onmessage = async ({ data }) => {
   try {
-    if (data.kind === "run") postMessage({ id: data.id, kind: "run", names: run(data.code) });
+    if (data.kind === "run") {
+      postMessage({ id: data.id, kind: "started" }); // the page gives up on a program 4 seconds after this
+      postMessage({ id: data.id, kind: "run", names: run(data.code) });
+    }
     if (data.kind === "train") await train(data);
     if (data.kind === "stop") stop = true;
     if (data.kind === "backtest") await backtest(data);

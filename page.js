@@ -10,7 +10,7 @@ let C, busy = null, trace = [];
 
 let worker, waiting = new Map(), next = 0;
 const start = () => {
-  worker = new Worker("worker.js");
+  worker = new Worker("worker.js?4");
   worker.onmessage = ({ data }) => waiting.get(data.id)?.(data);
 };
 const ask = (kind, data, onAnswer) => {
@@ -48,19 +48,21 @@ const list = (where, names) => {
 const say = message => { $("names").textContent = message; };
 
 const go = () => {
+  let timer;
   const id = ask("run", { code: code.value }, data => {
+    if (data.kind === "started") return void (timer = setTimeout(giveUp, 4000));
     clearTimeout(timer);
     waiting.delete(id);
     if (data.kind === "error") return say(data.message);
     const names = Array.isArray(data.names) ? data.names : [];
     names.length ? list($("names"), names) : say("Not one name of four letters or more. Run it again, or fix a weight.");
   });
-  const timer = setTimeout(() => {
-    worker.terminate();
-    waiting.clear();
-    start();
-    say("That version never stops. Undo your last change.");
-  }, 4000);
+};
+const giveUp = () => {
+  worker.terminate();
+  waiting.clear();
+  start();
+  say("That version never stops. Undo your last change.");
 };
 
 const chart = () => {
