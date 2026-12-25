@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const text = path => fetch(path).then(r => r.ok ? r.text() : Promise.reject(path));
 const comma = n => n.toLocaleString("en-US");
+const REPLY_TO = ""; // our post, so that everybody's models end up in one place
 
 let post, copy2022, alphabet, seen, companies, startups; // files
 let C, busy = null, trace = [];
@@ -10,7 +11,7 @@ let C, busy = null, trace = [];
 
 let worker, waiting = new Map(), next = 0;
 const start = () => {
-  worker = new Worker("worker.js?5");
+  worker = new Worker("worker.js?6");
   worker.onmessage = ({ data }) => waiting.get(data.id)?.(data);
 };
 const ask = (kind, data, onAnswer) => {
@@ -187,6 +188,8 @@ $("copy").onclick = async () => {
   }
   setTimeout(() => { $("copy").textContent = "Copy"; }, 1600);
 };
+// Opens X with the program filled in. Nothing is sent until you press the button there.
+$("post").onclick = () => open("https://x.com/intent/post?" + new URLSearchParams(REPLY_TO ? { in_reply_to: REPLY_TO, text: code.value } : { text: code.value }), "_blank", "noopener");
 code.oninput = draw;
 
 (async () => {

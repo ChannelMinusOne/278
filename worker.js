@@ -1,5 +1,5 @@
 "use strict";
-importScripts("core.js?5");
+importScripts("core.js?6");
 
 // The post is sloppy-mode code that leaves its variables lying around, so it gets run the way a console would run it.
 const run = code => (0, eval)(code);
